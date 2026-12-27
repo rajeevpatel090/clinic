@@ -88,6 +88,17 @@ For Stripe, add a webhook to `<your site>/api/stripe/webhook` with these events:
 
 The browser tests need Google Chrome. They use their own temporary database, so they never touch your data.
 
+## Automatic deploy
+
+Every change on the `main` branch is tested by GitHub Actions. If all tests pass, the live site is updated. If a test fails, the live site stays as it is. Changes to Markdown files and `docs/` do not start a deploy.
+
+One-time setup:
+
+1. Create a shared workspace key at https://embarko.ai/app/tokens.
+2. In this repository, open Settings > Secrets and variables > Actions and add it as `EMBARKO_TOKEN`.
+
+To deploy by hand, open Actions > Test and deploy > Run workflow. Embarko's free plan has a daily deploy limit, which resets at 5:30 am India time.
+
 ## Project structure
 
 ```
@@ -101,6 +112,7 @@ src/Public.jsx     Pages anyone can open
 src/Work.jsx       Pages for clinics, doctors and admins
 src/Chat.jsx       Chatbot window
 tests/             Backend and browser tests
+.github/           Automatic tests and deploy
 embarko.json       Hosting settings
 ```
 
@@ -125,5 +137,4 @@ embarko.json       Hosting settings
 - More Indian languages
 - WhatsApp and SMS reminders
 - Video consultations
-- Automatic tests on every code change
 - A link to ABHA, India's health ID

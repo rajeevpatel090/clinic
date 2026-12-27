@@ -1,0 +1,42 @@
+name: Test and deploy
+
+# Every change on main is tested first. The live site is updated only if all tests pass.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. If several changes arrive together, only the newest one waits.
+concurrency:
+  group: live-site
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Backend tests
+        run: npm test
+      - name: Browser tests
+        run: npm run test:e2e
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the live site
+        run: bash .github/deploy.sh
+        env:
+          EMBARKO_TOKEN: ${{ secrets.EMBARKO_TOKEN }}
