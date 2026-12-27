@@ -1,0 +1,12 @@
+{
+  "$schema": "https://embarko.ai/schema/embarko.json",
+  "appId": "cmy5ml7e43roahbli5licndhs",
+  "schedules": [
+    {
+      "cron": "0 * * * *",
+      "path": "/tasks/run",
+      "timezone": "Asia/Kolkata",
+      "name": "reminders, refunds and email retries"
+    }
+  ]
+}
